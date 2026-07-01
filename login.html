@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — CineUS Premium</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2503/2503508.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="topbar-mount"></div>
+<div id="navbar-mount"></div>
+
+<div class="form-page">
+  <h2 data-i18n="login_title" style="margin-bottom:6px;">Connexion</h2>
+  <p style="color:var(--text-2);margin-bottom:24px;font-size:.9rem;" data-i18n="login_sub">Accédez à votre espace CineUS Premium</p>
+  <div class="alert alert-error" id="errBox"></div>
+  <form id="loginForm">
+    <div class="form-group">
+      <label data-i18n="login_email">Adresse email</label>
+      <input type="text" id="identifier" required autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label data-i18n="login_pass">Mot de passe</label>
+      <input type="password" id="password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" data-i18n="login_btn">Se connecter</button>
+  </form>
+  <p class="form-note"><span data-i18n="login_noaccount">Pas encore de compte ?</span> <a href="signup.html" data-i18n="nav_signup">Inscription</a></p>
+</div>
+
+<div id="footer-mount"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script>
+mountLayout('');
+
+/* ---------- Identifiant administrateur (accès discret) ----------
+   Cette page de connexion sert AUSSI de porte d'entrée vers l'espace
+   d'administration : si l'identifiant/mot de passe saisis correspondent
+   au hash administrateur, redirection directe vers admin-dashboard.html.
+   Le mot de passe n'est jamais stocké en clair : seul un hash SHA-256
+   (avec sel) est comparé, et il n'apparaît dans aucune page visible,
+   aucun menu, aucun lien du site.
+------------------------------------------------------------------- */
+const ADMIN_USER = "strange";
+const ADMIN_HASH = "94495adfd4222e0cbb99bd359dc0f97c13f3c981b35c3d42b86ff76739a5313c";
+
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const identifier = document.getElementById('identifier').value.trim();
+  const password = document.getElementById('password').value;
+  const errBox = document.getElementById('errBox');
+  errBox.classList.remove('show');
+
+  // Vérification admin (silencieuse, sans aucun indice visuel)
+  if(identifier.toLowerCase() === ADMIN_USER){
+    const candidateHash = await sha256(identifier.toLowerCase()+':'+password+':cineus-salt-2026');
+    if(candidateHash === ADMIN_HASH){
+      sessionStorage.setItem('cineus_admin_session', await sha256(candidateHash+':'+Date.now().toString().slice(0,-4)));
+      sessionStorage.setItem('cineus_admin_token', candidateHash);
+      window.location.href = 'admin-dashboard.html';
+      return;
+    }
+  }
+
+  // Connexion utilisateur normale
+  try{
+    const email = identifier.toLowerCase();
+    const res = await apiGet('users', `?limit=500`);
+    const user = (res.data||[]).find(u=>u.email===email);
+    if(!user){
+      errBox.textContent = getLang()==='en' ? 'Account not found.' : 'Compte introuvable.';
+      errBox.classList.add('show');
+      return;
+    }
+    const hash = await sha256(password + ':cineus-salt-2026');
+    if(hash !== user.password_hash){
+      errBox.textContent = getLang()==='en' ? 'Incorrect password.' : 'Mot de passe incorrect.';
+      errBox.classList.add('show');
+      return;
+    }
+    setCurrentUser(user);
+    toast(getLang()==='en' ? 'Welcome back!' : 'Bon retour parmi nous !');
+    setTimeout(()=>window.location.href='profile.html', 700);
+  }catch(err){
+    errBox.textContent = 'Erreur, veuillez réessayer.';
+    errBox.classList.add('show');
+  }
+});
+</script>
+</body>
+</html>

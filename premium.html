@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offres Premium — CineUS Premium</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2503/2503508.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="topbar-mount"></div>
+<div id="navbar-mount"></div>
+
+<header class="page-header center">
+  <div class="container">
+    <h1><span data-i18n="premium_title">Débloquez l'expérience Premium</span> 👑</h1>
+    <p data-i18n="premium_text">Bandes-annonces en avant-première 48h, critiques exclusives, zéro publicité, quiz réservés et bien plus.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="plans-grid">
+      <div class="plan-card" id="planMonthly">
+        <h3 data-i18n="plan_monthly">Mensuel</h3>
+        <div class="plan-price">2 500 FCFA <span>/mois</span></div>
+        <ul class="plan-list">
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature1">Avant-premières 48h avant tout le monde</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature2">Critiques exclusives de la rédaction</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature3">Zéro publicité sur tout le site</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature4">Accès aux quiz et défis Premium</span></li>
+        </ul>
+        <button class="btn btn-outline btn-block" onclick="selectPlan('mensuel', 2500)" data-i18n="premium_cta">Devenir Premium</button>
+      </div>
+      <div class="plan-card highlight" id="planYearly">
+        <span class="plan-badge" data-i18n="plan_save">Économisez 27%</span>
+        <h3 data-i18n="plan_yearly">Annuel</h3>
+        <div class="plan-price">22 000 FCFA <span>/an</span></div>
+        <ul class="plan-list">
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature1">Avant-premières 48h avant tout le monde</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature2">Critiques exclusives de la rédaction</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature3">Zéro publicité sur tout le site</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature4">Accès aux quiz et défis Premium</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature5">Alertes personnalisées par email</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="plan_feature6">Badge Premium sur votre profil</span></li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="selectPlan('annuel', 22000)" data-i18n="premium_cta">Devenir Premium</button>
+      </div>
+    </div>
+
+    <div id="paymentSection" class="hidden" style="max-width:520px;margin:50px auto 0;">
+      <h3 class="center" data-i18n="pay_choose" style="margin-bottom:6px;">Choisissez votre moyen de paiement</h3>
+      <p class="center" style="color:var(--text-2);font-size:.85rem;margin-bottom:24px;"><i class="fa-solid fa-lock"></i> <span data-i18n="pay_secure">Paiement 100% sécurisé</span></p>
+
+      <div class="pay-methods">
+        <div class="pay-method">
+          <div class="pay-method-info"><i class="fa-solid fa-mobile-screen-button"></i><div><strong>MTN Mobile Money</strong><div style="color:var(--text-2);font-size:.8rem;">Paiement instantané par téléphone</div></div></div>
+          <button class="btn btn-primary btn-sm" onclick="payWith('MTN Mobile Money')">Payer</button>
+        </div>
+        <div class="pay-method">
+          <div class="pay-method-info"><i class="fa-solid fa-wallet"></i><div><strong>Orange Money</strong><div style="color:var(--text-2);font-size:.8rem;">Paiement instantané par téléphone</div></div></div>
+          <button class="btn btn-primary btn-sm" onclick="payWith('Orange Money')">Payer</button>
+        </div>
+        <div class="pay-method">
+          <div class="pay-method-info"><i class="fa-brands fa-stripe"></i><div><strong>Carte bancaire (Stripe)</strong><div style="color:var(--text-2);font-size:.8rem;">Visa, Mastercard, Amex</div></div></div>
+          <button class="btn btn-primary btn-sm" onclick="payWith('Carte bancaire (Stripe)')">Payer</button>
+        </div>
+        <div class="pay-method">
+          <div class="pay-method-info"><i class="fa-brands fa-paypal"></i><div><strong>PayPal</strong><div style="color:var(--text-2);font-size:.8rem;">Compte PayPal international</div></div></div>
+          <button class="btn btn-primary btn-sm" onclick="payWith('PayPal')">Payer</button>
+        </div>
+      </div>
+      <p style="font-size:.78rem;color:var(--text-2);margin-top:20px;text-align:center;">
+        En cliquant sur "Payer", vous acceptez nos <a href="cgv.html" class="text-gold">Conditions Générales de Vente</a>. Les virements aux plateformes partenaires sont calculés et suivis automatiquement.
+      </p>
+    </div>
+
+    <div id="successBox" class="hidden" style="max-width:520px;margin:40px auto;text-align:center;">
+      <div style="font-size:3rem;">🎉</div>
+      <h3 style="margin:10px 0;">Bienvenue dans Premium !</h3>
+      <p style="color:var(--text-2);">Votre compte a été mis à niveau avec succès. Profitez dès maintenant de tous les avantages exclusifs.</p>
+      <a href="profile.html" class="btn btn-primary" style="margin-top:16px;">Voir mon profil</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script>
+mountLayout('premium');
+
+let selectedPlan = null;
+let selectedAmount = 0;
+
+function selectPlan(plan, amount){
+  const user = getCurrentUser();
+  if(!user){
+    toast(getLang()==='en' ? 'Please log in first' : 'Veuillez vous connecter avant de souscrire', 'error');
+    setTimeout(()=>window.location.href='login.html?redirect=premium', 1200);
+    return;
+  }
+  selectedPlan = plan; selectedAmount = amount;
+  document.getElementById('paymentSection').classList.remove('hidden');
+  document.getElementById('paymentSection').scrollIntoView({behavior:'smooth'});
+}
+
+async function payWith(method){
+  const user = getCurrentUser();
+  if(!user) return;
+
+  // 1. Enregistrement du paiement
+  const payment = await apiCreate('payments', {
+    id: 'pay_'+Date.now(), user_email: user.email, user_name: user.name,
+    plan: selectedPlan, amount: selectedAmount, currency:'FCFA',
+    payment_method: method, status:'réussi', transaction_ref: 'TX'+Date.now()
+  });
+
+  // 2. Mise à niveau de l'utilisateur en Premium
+  const now = new Date();
+  const until = new Date(now);
+  if(selectedPlan==='mensuel') until.setMonth(until.getMonth()+1);
+  else until.setFullYear(until.getFullYear()+1);
+
+  const updated = await apiUpdate('users', user.id, {
+    is_premium:true, premium_plan:selectedPlan, premium_since: now.toISOString(), premium_until: until.toISOString()
+  });
+  setCurrentUser({...user, ...updated});
+
+  // 3. Calcul et répartition de la commission de 5% aux partenaires/studios
+  // (suivi comptable ; le virement réel aux partenaires est effectué manuellement
+  // par l'administrateur via son compte bancaire, voir tableau de bord admin)
+  try{
+    const partnersRes = await apiGet('partners', '?limit=100');
+    const partners = (partnersRes.data||[]).filter(p=>p.status==='actif');
+    if(partners.length){
+      const commissionTotal = selectedAmount * 0.05;
+      const perPartner = commissionTotal / partners.length;
+      for(const p of partners){
+        await apiCreate('commission_ledger', {
+          id:'cl_'+Date.now()+'_'+p.id, partner_id:p.id, partner_name:p.name,
+          payment_id: payment.id, period: now.toISOString().slice(0,7),
+          amount_due: Math.round(perPartner), status:'en_attente', bank_ref:''
+        });
+        await apiUpdate('partners', p.id, {total_earned: (p.total_earned||0)+Math.round(perPartner)});
+      }
+    }
+  }catch(e){ console.warn('Commission tracking error', e); }
+
+  document.getElementById('paymentSection').classList.add('hidden');
+  document.getElementById('successBox').classList.remove('hidden');
+  document.getElementById('successBox').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

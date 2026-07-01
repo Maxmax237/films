@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon compte — CineUS Premium</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2503/2503508.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="topbar-mount"></div>
+<div id="navbar-mount"></div>
+
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <div style="display:flex;align-items:center;gap:18px;">
+        <div class="avatar-badge" style="width:64px;height:64px;font-size:1.5rem;" id="avatarBig"></div>
+        <div>
+          <h2 id="profileName" style="margin:0 0 4px;"></h2>
+          <p style="color:var(--text-2);margin:0;font-size:.9rem;" id="profileEmail"></p>
+        </div>
+      </div>
+      <span id="statusPill" class="pill pill-free">Gratuit</span>
+    </div>
+
+    <div class="panel" id="premiumPanel"></div>
+
+    <div class="panel">
+      <div class="panel-head"><h3><i class="fa-regular fa-bookmark text-gold"></i> Ma liste</h3></div>
+      <div class="grid-cards" id="watchlistGrid" style="grid-template-columns:repeat(5,1fr);"></div>
+      <p id="emptyWatchlist" style="display:none;color:var(--text-2);">Votre liste est vide pour le moment.</p>
+    </div>
+
+    <button class="btn btn-outline" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="nav_logout">Déconnexion</span></button>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script>
+mountLayout('');
+const user = getCurrentUser();
+if(!user){ window.location.href='login.html'; }
+
+function render(){
+  document.getElementById('avatarBig').textContent = (user.name||'U').split(' ').map(s=>s[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('profileName').textContent = user.name;
+  document.getElementById('profileEmail').textContent = user.email;
+  const pill = document.getElementById('statusPill');
+  if(user.is_premium){
+    pill.textContent = 'Premium'; pill.className='pill pill-premium';
+  }
+
+  const panel = document.getElementById('premiumPanel');
+  if(user.is_premium){
+    panel.innerHTML = `
+      <div class="panel-head"><h3>👑 Abonnement Premium actif</h3></div>
+      <p style="color:var(--text-1);">Plan : <strong>${user.premium_plan}</strong></p>
+      <p style="color:var(--text-2);font-size:.88rem;">Merci de faire partie de la communauté CineUS Premium !</p>
+    `;
+  }else{
+    panel.innerHTML = `
+      <div class="panel-head"><h3>🔓 Passez à l'offre Premium</h3></div>
+      <p style="color:var(--text-2);margin-bottom:16px;">Débloquez les avant-premières, critiques exclusives et bien plus.</p>
+      <a href="premium.html" class="btn btn-primary"><i class="fa-solid fa-crown"></i> Devenir Premium</a>
+    `;
+  }
+}
+render();
+
+async function loadWatchlist(){
+  try{
+    const res = await apiGet('watchlist', '?limit=100');
+    const items = (res.data||[]).filter(w=>w.user_email===user.email);
+    const el = document.getElementById('watchlistGrid');
+    document.getElementById('emptyWatchlist').style.display = items.length===0 ? 'block':'none';
+    el.innerHTML = items.map(item=>`
+      <a href="title.html?id=${item.title_id}" class="card">
+        <div class="card-poster"><img src="${item.poster_url}" alt="${item.title_name}"></div>
+        <div class="card-body"><h3 class="card-title">${item.title_name}</h3></div>
+      </a>
+    `).join('');
+  }catch(e){}
+}
+loadWatchlist();
+</script>
+</body>
+</html>
